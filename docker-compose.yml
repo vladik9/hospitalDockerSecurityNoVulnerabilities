@@ -1,0 +1,135 @@
+# Hospital System - Secure Docker Compose Configuration
+# SECURE: All vulnerabilities fixed
+
+services:
+  web:
+    build: .
+    container_name: medivuln_web_secure
+
+    # SECURE: Removed privileged mode
+    privileged: false
+
+    # SECURE: Drop all capabilities, only add necessary ones
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+
+    # SECURE: Read-only root filesystem
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/logs
+
+    # SECURE: Security options
+    security_opt:
+      - no-new-privileges:true
+
+    # SECURE: Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+
+    # Port mapping
+    ports:
+      - "5002:5001"
+
+    # SECURE: Use Docker secrets instead of environment variables
+    secrets:
+      - db_password
+      - secret_key
+
+    # SECURE: Production environment with secret files
+    environment:
+      - FLASK_ENV=production
+      - FLASK_DEBUG=0
+      - DB_USER=hospital_admin
+      - DB_HOST=db
+      - DB_NAME=hospital_db
+      - DB_PASSWORD_FILE=/run/secrets/db_password
+      - SECRET_KEY_FILE=/run/secrets/secret_key
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    networks:
+      - hospital_net
+
+    restart: unless-stopped
+
+  db:
+    # SECURE: Updated to MySQL 8.0 (from 5.7)
+    image: mysql:8.0
+    platform: linux/amd64
+    container_name: medivuln_db
+
+    # SECURE: REMOVED external port exposure - only internal access
+    expose:
+      - "3306"
+
+    # SECURE: Use Docker secrets for credentials
+    secrets:
+      - db_root_password
+      - db_password
+
+    environment:
+      - MYSQL_ROOT_PASSWORD_FILE=/run/secrets/db_root_password
+      - MYSQL_DATABASE=hospital_db
+      - MYSQL_USER=hospital_admin
+      - MYSQL_PASSWORD_FILE=/run/secrets/db_password
+
+    # SECURE: Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+
+    volumes:
+      - db_data:/var/lib/mysql
+
+    networks:
+      - hospital_net
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-u",
+          "hospital_admin",
+          "-p$$(cat /run/secrets/db_password)",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+
+    restart: unless-stopped
+
+# SECURE: Docker secrets configuration
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+  secret_key:
+    file: ./secrets/secret_key.txt
+  db_root_password:
+    file: ./secrets/db_root_password.txt
+
+# Network configuration
+networks:
+  hospital_net:
+    driver: bridge
+
+# Volumes
+volumes:
+  db_data:

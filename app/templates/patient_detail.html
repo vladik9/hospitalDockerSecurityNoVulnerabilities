@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Detalii Pacient - {{ patient.full_name }}{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-md-10 offset-md-1">
+        <h2>Dosar Pacient: {{ patient.full_name }}</h2>
+
+        <div class="vulnerability-warning">
+            <strong>🎯 Vulnerabilitate IDOR:</strong> Schimbați ID-ul pacientului în URL (ex: /patient/1, /patient/2)
+            pentru a accesa dosarele altor pacienți fără autorizare!
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-primary text-white">
+                <h4>Informații Personale</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>ID Pacient:</strong> {{ patient.id }}</p>
+                        <p><strong>Nume Complet:</strong> {{ patient.full_name }}</p>
+                        <p><strong>Data Nașterii:</strong> {{ patient.date_of_birth }}</p>
+                        <p><strong>Vârstă:</strong> {{ patient.age }}</p>
+                        <!-- VULNERABILITY: Full SSN displayed without masking -->
+                        <p><strong>CNP:</strong> <span class="text-danger">{{ patient.ssn }}</span></p>
+                        <p><strong>Grupa Sanguină:</strong> {{ patient.blood_type }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Email:</strong> {{ patient.email }}</p>
+                        <p><strong>Telefon:</strong> {{ patient.phone }}</p>
+                        <p><strong>Adresă:</strong><br>
+                           {{ patient.address }}<br>
+                           {{ patient.city }}, {{ patient.state }} {{ patient.zip_code }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4>Informații Medicale</h4>
+            </div>
+            <div class="card-body">
+                <p><strong>Doctor Alocat:</strong> {{ patient.assigned_doctor }}</p>
+                <p><strong>Ultima Vizită:</strong> {{ patient.last_visit }}</p>
+                <p><strong>Alergii:</strong> {{ patient.allergies }}</p>
+                <p><strong>Medicație Curentă:</strong> {{ patient.current_medications }}</p>
+                <p><strong>Istoric Medical:</strong> {{ patient.medical_history }}</p>
+                <p><strong>Note:</strong><br>
+                   <!-- VULNERABILITY: XSS - notes are rendered without escaping -->
+                   {{ patient.notes | safe }}
+                </p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4>Asigurare & Contact de Urgență</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Asigurare</h5>
+                        <p><strong>Furnizor:</strong> {{ patient.insurance_provider }}</p>
+                        <p><strong>Număr Poliță:</strong> {{ patient.insurance_policy }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Contact de Urgență</h5>
+                        <p><strong>Nume:</strong> {{ patient.emergency_contact_name }}</p>
+                        <p><strong>Relație:</strong> {{ patient.emergency_contact_relationship }}</p>
+                        <p><strong>Telefon:</strong> {{ patient.emergency_contact_phone }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="/patients" class="btn btn-secondary">Înapoi la Lista Pacienților</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

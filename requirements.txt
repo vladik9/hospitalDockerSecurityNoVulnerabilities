@@ -1,0 +1,38 @@
+# Core Framework (Updated to fix CVEs)
+Flask==3.0.2                    # Fixes CVE-2023-30861
+Werkzeug==3.0.3                 # Fixes CVE-2023-25577, CVE-2024-34069
+flask-cors==4.0.0
+
+# Database
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.28
+PyMySQL==1.1.1                  # Fixes CVE-2024-36039 (CRITICAL)
+mysqlclient==2.2.4
+
+# Security
+cryptography==42.0.5            # Fixes CVE-2023-0286, CVE-2023-50782
+flask-wtf==1.2.1                # CSRF protection
+flask-talisman==1.1.0           # Security headers
+flask-limiter==3.5.0            # Rate limiting
+python-dotenv==1.0.1
+
+# Input Validation & Sanitization
+marshmallow==3.21.1
+bleach==6.1.0
+email-validator==2.1.1
+
+# Password Hashing
+bcrypt==4.1.2
+argon2-cffi==23.1.0
+
+# Utilities
+Faker==8.12.1
+setuptools==70.0.0              # Fixes CVE-2022-40897, CVE-2024-6345, CVE-2025-1317
+wheel==0.42.0
+
+# Monitoring & Logging
+python-json-logger==2.0.7
+
+# Production Server
+gunicorn==21.2.0
+gevent==24.2.1

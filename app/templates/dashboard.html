@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Panou de Control - Spitalul Suceava
+{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+  <div class="col-md-12">
+    <h2>Bun venit, {{ username }}!</h2>
+    <p class="text-muted">Rol: {{ role }}</p>
+
+    <div class="vulnerability-warning">
+      <strong>🎯 Vulnerabilitate IDOR:</strong> Încercați să schimbați ID-urile pacienților în URL pentru a accesa înregistrări
+      pe care nu ar trebui să le vedeți. Orice utilizator autentificat poate vedea orice pacient!
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-header">
+        <h4>Pacienți Recenți</h4>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nume</th>
+                <th>Data Nașterii</th>
+                <th>Doctor</th>
+                <th>Ultima Vizită</th>
+                <th>Acțiuni</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for patient in patients %}
+              <tr>
+                <td>{{ patient.id }}</td>
+                <td>{{ patient.full_name }}</td>
+                <td>{{ patient.date_of_birth }}</td>
+                <td>{{ patient.assigned_doctor }}</td>
+                <td>{{ patient.last_visit }}</td>
+                <td>
+                  <a href="/patient/{{ patient.id }}" class="btn btn-sm btn-primary">Vezi Detalii</a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <a href="/patients" class="btn btn-primary mt-3">Vezi Toți Pacienții</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

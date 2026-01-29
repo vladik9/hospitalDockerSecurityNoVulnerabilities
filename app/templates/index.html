@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Bun venit - Spitalul Suceava
+{% endblock %}
+
+{% block content %}
+<div class="row mt-5">
+  <div class="col-md-8 offset-md-2">
+    <div class="text-center">
+      <h1 class="display-4">🏥 Bun venit la Spitalul Suceava
+      </h1>
+      <p class="lead">Sistem Sigur de Gestionare a Dosarelor Pacienților</p>
+
+      <div class="vulnerability-warning mt-4">
+        <h5>🎓 Laborator Educațional de Testare a Securității</h5>
+        <p class="mb-0">
+          Această aplicație conține vulnerabilități de securitate intenționate în scopuri educaționale.
+          Ar trebui utilizată doar în medii izolate pentru testarea autorizată a securității.
+        </p>
+      </div>
+
+      <div class="mt-5">
+        {% if not session.get('username') %}
+        <a href="/login" class="btn btn-primary btn-lg">Autentificare pentru Acces la Dosarele Pacienților</a>
+        {% else %}
+        <a href="/dashboard" class="btn btn-primary btn-lg">Mergi la Panoul de Control</a>
+        {% endif %}
+      </div>
+
+      <div class="mt-5">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Informații Sistem</h5>
+            <!-- VULNERABILITY: Information disclosure -->
+            <p class="text-muted small">
+              Versiune: {{ version }}<br>
+              Framework: Flask {{ flask_version }}<br>
+              Mediu: Dezvoltare (Modul Debug Activat)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

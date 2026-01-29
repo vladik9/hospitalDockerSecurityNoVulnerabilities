@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Eroare {{ error_code }}{% endblock %}
+
+{% block content %}
+<div class="row mt-5">
+    <div class="col-md-8 offset-md-2">
+        <div class="alert alert-danger" role="alert">
+            <h1>Eroare {{ error_code }}</h1>
+            <h4>{{ error_message }}</h4>
+
+            <!-- VULNERABILITY: Error details may expose sensitive information -->
+            {% if error_details %}
+            <hr>
+            <p class="mb-0"><strong>Detalii:</strong> {{ error_details }}</p>
+            {% endif %}
+        </div>
+
+        <a href="/" class="btn btn-primary">Înapoi la Pagina Principală</a>
+    </div>
+</div>
+{% endblock %}

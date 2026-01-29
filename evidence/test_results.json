@@ -1,0 +1,81 @@
+{
+  "timestamp": "2025-12-03T22:01:56.665855",
+  "tests": [
+    {
+      "name": "SQL Injection Authentication Bypass",
+      "severity": "CRITICAL",
+      "success": false,
+      "details": "Status: 200",
+      "timestamp": "2025-12-03T22:01:56.693828"
+    },
+    {
+      "name": "Legitimate Login with Default Credentials",
+      "severity": "HIGH",
+      "success": true,
+      "details": "Default credentials work: admin/admin",
+      "timestamp": "2025-12-03T22:01:56.709842"
+    },
+    {
+      "name": "IDOR Vulnerability",
+      "severity": "HIGH",
+      "success": false,
+      "details": "Only accessed 0 records",
+      "timestamp": "2025-12-03T22:01:56.753401"
+    },
+    {
+      "name": "Unauthenticated API Access",
+      "severity": "CRITICAL",
+      "success": true,
+      "details": "Exposed 25 patient records via API. SSN exposed: True",
+      "timestamp": "2025-12-03T22:01:56.767212"
+    },
+    {
+      "name": "SQL Injection in Search",
+      "severity": "CRITICAL",
+      "success": true,
+      "details": "Search vulnerable to SQL injection with payload: ' OR '1'='1",
+      "timestamp": "2025-12-03T22:01:56.774788"
+    },
+    {
+      "name": "Reflected XSS",
+      "severity": "MEDIUM",
+      "success": false,
+      "details": "XSS payload sanitized",
+      "timestamp": "2025-12-03T22:01:56.782269"
+    },
+    {
+      "name": "Container Running as Root",
+      "severity": "CRITICAL",
+      "success": true,
+      "details": "Container runs as root user (UID 0)",
+      "timestamp": "2025-12-03T22:01:56.843017"
+    },
+    {
+      "name": "Exposed MySQL Database Port",
+      "severity": "CRITICAL",
+      "success": false,
+      "details": "[Errno 2] No such file or directory: 'mysql'",
+      "timestamp": "2025-12-03T22:01:56.845662"
+    },
+    {
+      "name": "Hardcoded Secrets in Environment",
+      "severity": "HIGH",
+      "success": true,
+      "details": "Found 2 secret(s) in environment variables",
+      "timestamp": "2025-12-03T22:01:56.868513"
+    },
+    {
+      "name": "Plaintext Password Storage",
+      "severity": "CRITICAL",
+      "success": false,
+      "details": "Could not verify password storage",
+      "timestamp": "2025-12-03T22:01:56.935499"
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "critical": 3,
+    "high": 2,
+    "medium": 0
+  }
+}

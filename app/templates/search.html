@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Căutare Pacienți - Spitalul Suceava
+{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+  <div class="col-md-10 offset-md-1">
+    <h2>Căutare Dosare Pacienți</h2>
+
+    <div class="vulnerability-warning">
+      <strong>🎯 Vulnerabilități Multiple:</strong>
+      <ul class="mb-0">
+        <li><strong>Injecție SQL:</strong> Încercați: <code>' OR '1'='1</code></li>
+        <li><strong>XSS Reflectat:</strong> Încercați: <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></li>
+        <li><strong>XSS Reflectat (img):</strong> Încercați: <code>&lt;img src=x onerror=alert('XSS')&gt;</code></li>
+      </ul>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-body">
+        <!-- VULNERABILITY: No CSRF protection -->
+        <form method="GET" action="/search">
+          <div class="input-group">
+            <input type="text" class="form-control" name="q" value="{{ query }}"
+              placeholder="Căutați după nume sau istoric medical...">
+            <button class="btn btn-primary" type="submit">Căutare</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    {% if query %}
+    <div class="mt-4">
+      <!-- VULNERABILITY: Reflected XSS - query displayed without escaping -->
+      <h4>Rezultate Căutare pentru: {{ query | safe }}</h4>
+
+      {% if error %}
+      <div class="alert alert-danger" role="alert">
+        <!-- VULNERABILITY: Verbose error messages expose internal details -->
+        {{ error }}
+      </div>
+      {% endif %}
+
+      {% if results %}
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nume</th>
+              <th>Vârstă</th>
+              <th>Doctor</th>
+              <th>Acțiuni</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for patient in results %}
+            <tr>
+              <td>{{ patient.id }}</td>
+              <td>{{ patient.full_name }}</td>
+              <td>{{ patient.age }}</td>
+              <td>{{ patient.assigned_doctor }}</td>
+              <td>
+                <a href="/patient/{{ patient.id }}" class="btn btn-sm btn-info">Vezi Detalii</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted">Găsite {{ results|length }} rezultat(e)</p>
+      {% else %}
+      <p>Nu s-au găsit rezultate.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
